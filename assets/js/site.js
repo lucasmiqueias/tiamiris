@@ -1,5 +1,5 @@
 // Tia Miris — script comum a todas as páginas (leve, sem dependências).
-// - ano do rodapé
+// - navegação em telas pequenas e ano do rodapé
 // - evento de clique nos CTAs ([data-cta]) em window.dataLayer
 // - Cloudflare Web Analytics (sem cookies), carregado depois do load e só no domínio de produção
 (function () {
@@ -9,6 +9,30 @@
   // Analytics & Logs > Web Analytics > tiamiris.com.br > Manage site > JS Snippet (ver README).
   var CF_BEACON_TOKEN = "948ef3c3e7334165a40501e3badec391";
   var CF_HOSTS = /(^|\.)tiamiris\.com\.br$/; // fora do domínio (localhost, testes) não conta visita
+
+  // Sem JavaScript o menu continua visível. No desktop o CSS mostra os links
+  // diretamente, independente do estado do botão.
+  var toggle = document.querySelector(".nav-toggle");
+  var nav = document.getElementById("site-nav");
+  if (toggle && nav) {
+    var closeMenu = function () { toggle.setAttribute("aria-expanded", "false"); };
+    toggle.hidden = false;
+    toggle.addEventListener("click", function () {
+      toggle.setAttribute("aria-expanded", toggle.getAttribute("aria-expanded") !== "true");
+    });
+    document.addEventListener("click", function (event) {
+      if (!toggle.contains(event.target)) closeMenu();
+    });
+    document.addEventListener("focusin", function (event) {
+      if (!nav.contains(event.target) && !toggle.contains(event.target)) closeMenu();
+    });
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape" && toggle.getAttribute("aria-expanded") === "true") {
+        closeMenu();
+        toggle.focus();
+      }
+    });
+  }
 
   var year = document.querySelector("[data-year]");
   if (year) year.textContent = String(new Date().getFullYear());

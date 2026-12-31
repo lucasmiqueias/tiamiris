@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 360" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <clipPath id="cove">
+      <path d="M44 199C25 78 151 30 232 41c66 9 111-14 178 4s110 91 83 171c-31 94-128 108-227 121-116 14-201-15-222-138Z"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#cove)">
+    <path fill="#C8F4FC" d="M0 0h520v360H0Z"/>
+    <circle fill="#FFF1B3" cx="375" cy="121" r="67"/>
+    <circle fill="#FFBF25" cx="375" cy="121" r="55"/>
+    <path d="M435 97c0-14 13-24 29-24 4-29 49-19 52 3l25 21Zm-264 11c1-12 14-16 24-14 7-25 38-25 47 0 18-6 34 5 33 14Z" fill="white"/>
+    <!-- Dunas e praia -->
+    <path d="M118 190q23-28 61-25c22-23 49-17 64-8 32-28 56-3 74-11 71-31 126-16 203-59v113H118Z" fill="#78D6BB"/>
+    <path d="M219 196c116-15 166-77 209-67 36 8 53-18 92-22v102H265Z" fill="#20B9A5"/>
+    <path d="M244 191c68-2 103-44 151-56-31 27-47 44-67 55 104-11 140-7 192-24v65L0 213v-23Z" fill="#FFDE88"/>
+    <path d="M502 178q-28-1-50 5m-98 3-33 6" stroke="#FFF0C5" stroke-width="6"/>
+    <!-- Mar -->
+    <path fill="#25CDD3" d="M0 203q188-19 389 6l131-6v157H0Z"/>
+    <path d="M8 228c124-64 249 22 412-3l102-15v150H8Z" fill="#10B6D9"/>
+    <path d="M91 267c181 34 239-70 440-28v145H90Z" fill="#068FC6"/>
+    <path d="M221 309c80-8 153-37 295-22l-40 65H231Z" fill="#0A7BA7"/>
+    <path d="M201 208q44-4 74 2m54 9 69 3m66 6h25m-71 40q27-6 53-2m-251 25q18-4 37-2m-91-44 21 3" stroke="#A4F3F8" stroke-width="5"/>
+    <!-- Barco -->
+    <path d="M324 176v62" stroke="#26567D" stroke-width="4"/>
+    <path d="m324 171 18 3-18 7Z" fill="#FF6A5E"/>
+    <path d="M318 181q-22 13-42 47l42 1Z" fill="white"/>
+    <path d="M330 189c7 14 25 24 34 39h-34Z" fill="#FFCF50"/>
+    <path d="M270 234h98l-20 14h-62Z" fill="#FF7062"/>
+    <path d="M271 247q14-7 28 0t28 0 30 0 26 0" stroke="#E1FFFF" stroke-width="5"/>
+    <path d="M-22 211q96-2 154 30c36 20 56 5 78 25-6 12-41 9-68 15q62 23 155 26c0 38-77 54-127 58H0Z" fill="#FFDF90"/>
+    <path d="M65 277q46-24 71-13c71 31 121 26 148 41-31 18-161 43-206-2Z" fill="#FFF0C0"/>
+    <path d="M46 218c8-17 23-30 35-15 8-19 38-15 44 6 24-13 45 4 45 25-32 6-85 5-124-16Z" fill="#00A18A"/>
+  </g>
+  <!-- Coqueiro -->
+  <path d="M116 239q62-54-12-150l9-4q96 83 30 158Z" fill="#B86738"/>
+  <path d="M117 240q62-58-8-151 80 83 20 153Z" fill="#E58B4A"/>
+  <path d="m128 121 10-3m3 31 15-3m-8 36 13 2m-18 24 11 6" stroke="#985733" stroke-width="4"/>
+  <path d="M108 91Q55 49 8 111q29-3 56-1l12-11-1 8q17-1 33-16Zm5-4q-8-57-70-60l21 31 17 3-9 4q13 10 41 22Zm1 0c6-50 73-54 96-23l-37 10-14-6 4 9Z" fill="#009F90"/>
+  <path d="M111 90q-24-69 46-83l-8 25-17 11 10-1q-15 24-31 48Zm-4 1c-14-7-79 1-65 77l25-22 2-19 6 11q18-33 32-47Zm6-1q72-40 93 52l-31-17-8-20-2 14Z" fill="#19C5A4"/>
+  <path d="M108 92q-31 2-19 57l10-12 1-15 7 7Z" fill="#087C73"/>
+  <circle cx="119" cy="99" r="10" fill="#FFB62E"/><circle cx="100" cy="99" r="12" fill="#FFCA45"/>
+  <path d="M96 96q-1 3 1 5" stroke="#FFF4B9" stroke-width="4"/>
+  <path d="M100 243q29-3 59 5m-34 18 15 2m-46 3 12 1" stroke="#F2B054" stroke-width="5"/>
+  <path d="M260 58q12-4 20 10 2-14 17-17m-68 75q10-3 17 7 6-13 17-10" stroke="#0B5776" stroke-width="4.5"/>
+</svg>
