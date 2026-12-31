@@ -1,0 +1,16 @@
+{
+  "name": "tiamiris",
+  "private": true,
+  "description": "LP Tia Miris (GitHub Pages). Só o oceano three.js passa por build; o resto é estático.",
+  "scripts": {
+    "build": "esbuild src/ocean.js --bundle --format=esm --minify --target=es2019 --legal-comments=eof --outfile=assets/js/ocean.js",
+    "vendor": "cp node_modules/gsap/dist/gsap.min.js node_modules/gsap/dist/ScrollTrigger.min.js assets/vendor/ && sed -i '/sourceMappingURL/d' assets/vendor/gsap.min.js assets/vendor/ScrollTrigger.min.js",
+    "pages": "node scripts/build-pages.mjs",
+    "check": "node --check assets/js/main.js && node --check assets/js/site.js && node scripts/check-html.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12",
+    "gsap": "3.15.1",
+    "three": "0.188.0"
+  }
+}

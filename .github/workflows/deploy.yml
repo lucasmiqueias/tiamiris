@@ -1,0 +1,58 @@
+name: Deploy GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    # Atualiza o feed do Instagram a cada 6 horas.
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # histórico completo: lastmod real de cada página no sitemap
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Montar o site
+        run: |
+          mkdir -p _site
+          cp -r index.html 404.html CNAME robots.txt llms.txt site.webmanifest \
+                favicon.svg favicon.ico favicon-16x16.png favicon-32x32.png apple-touch-icon.png icon-512.png assets img data _site/
+          # Páginas internas geradas por scripts/build-pages.mjs (uma pasta por slug em src/pages)
+          for f in src/pages/*.mjs; do slug=$(basename "$f" .mjs); cp -r "$slug" _site/; done
+          node scripts/sitemap.mjs _site
+          touch _site/.nojekyll
+      - name: Feed do Instagram (Graph API)
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+        run: node scripts/fetch-instagram.mjs _site
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

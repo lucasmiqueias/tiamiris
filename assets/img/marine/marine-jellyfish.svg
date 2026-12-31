@@ -1,0 +1,10 @@
+<svg width="140" height="170" viewBox="0 0 140 170" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M22 67C22 33 43 11 70 11C97 11 118 33 118 67C118 77 104 83 94 79C86 76 78 83 70 83C62 83 54 76 46 79C36 83 22 77 22 67Z" fill="#14C6B8" fill-opacity="0.72"/>
+<path d="M34 61C34 37 49 21 70 21C91 21 106 37 106 61C92 67 48 67 34 61Z" fill="#E0F4FC" fill-opacity="0.45"/>
+<path d="M52 48C54.7614 48 57 45.7614 57 43C57 40.2386 54.7614 38 52 38C49.2386 38 47 40.2386 47 43C47 45.7614 49.2386 48 52 48Z" fill="white" fill-opacity="0.7"/>
+<path d="M88 52.5C89.933 52.5 91.5 50.933 91.5 49C91.5 47.067 89.933 45.5 88 45.5C86.067 45.5 84.5 47.067 84.5 49C84.5 50.933 86.067 52.5 88 52.5Z" fill="#FFB800" fill-opacity="0.8"/>
+<path d="M40 81C34 103 46 121 38 147" stroke-width="4" stroke-linecap="round" stroke="#14C6B8" stroke-opacity="0.75"/>
+<path d="M58 83C54 109 66 129 58 159" stroke-width="4" stroke-linecap="round" stroke="#E0F4FC" stroke-opacity="0.85"/>
+<path d="M78 83C84 107 72 131 80 161" stroke-width="4" stroke-linecap="round" stroke="#14C6B8" stroke-opacity="0.8"/>
+<path d="M98 81C104 103 92 121 100 145" stroke-width="3.5" stroke-linecap="round" stroke="#E0F4FC" stroke-opacity="0.7"/>
+</svg>
