@@ -18,7 +18,7 @@ Site estático: HTML, CSS e JavaScript servidos como estão. A LP é imersiva (D
 | `assets/vendor/` | GSAP 3.15.1 + ScrollTrigger (licença padrão sem custo da GSAP), copiados com `npm run vendor` |
 | `assets/img/marine/` | Kit Marinho da DESIGN-2 (SVG) |
 | `scripts/check-html.mjs` | Checagens de todas as páginas antes do push (1 H1, title/description únicos, canonical, `@graph` válido e sem endereço/avaliação/pessoa/preço, FAQPage = FAQ visível, `data-cta` nos links do WhatsApp, páginas geradas atualizadas): `npm run check` |
-| `scripts/sitemap.mjs` | Gera o `sitemap.xml` no deploy, com `lastmod` = data do último commit de cada página |
+| `scripts/sitemap.mjs` | Gera o `sitemap.xml` no deploy, com `lastmod` = data do último commit no arquivo-fonte da rota (`index.html` na home, `src/pages/<slug>.mjs` nas internas) |
 | `robots.txt`, `llms.txt` | SEO técnico e GEO (crawlers de IA liberados) |
 | `CNAME` | Domínio `tiamiris.com.br` |
 | `data/instagram.json` | Posts do Instagram, gerados no deploy (vazio no repositório) |
@@ -48,6 +48,7 @@ Página nova: crie `src/pages/<slug>.mjs` (veja as existentes), rode `npm run pa
 - Sem cookies e sem dado pessoal; conta visitas por página. O token fica em `assets/js/site.js` (`CF_BEACON_TOKEN`). Para trocar: dash.cloudflare.com > Analytics & Logs > Web Analytics > tiamiris.com.br > Manage site > JS Snippet, e copie o valor de `token`.
 - O beacon só carrega depois do `load` e só em `tiamiris.com.br` (localhost e testes não contam visita).
 - Cliques nos CTAs (`data-cta="<página>-<posição>"`, ex.: `home-hero`, `bebes-final`) vão para `window.dataLayer` como `{event: "cta_click", cta, destino, pagina}`. O Cloudflare Web Analytics não tem eventos personalizados, então esses cliques ficam prontos para uma ferramenta de eventos, se for escolhida.
+- **Cliques no WhatsApp por página:** em `tiamiris.com.br`, o clique passa por `/wa/<origem>/` (`home`, `natacao-para-bebes`, …; gerado por `npm run pages`, `noindex` e fora do sitemap), que conta uma visita no Cloudflare e segue para o `wa.me` com a mensagem da página. No painel, filtre **Path** começando com `/wa/` para comparar os cliques por página de origem. A origem vem de `data-wa` no `<body>`; o 404 não tem e vai direto. Custo: ~0,5–1,5 s a mais até abrir o WhatsApp.
 
 ### Movimento, performance e acessibilidade
 

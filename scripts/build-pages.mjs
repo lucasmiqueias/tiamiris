@@ -14,6 +14,8 @@ export const SITE = "https://tiamiris.com.br";
 const PHONE = "5584994584046";
 const IMG = `${SITE}/img/og-tiamiris.jpg`;
 const DEFAULT_WA_TEXT = "Oi, Tia Miris! Quero saber sobre aula particular de natação para meu filho(a).";
+// Token público do Cloudflare Web Analytics (o mesmo de assets/js/site.js).
+const CF_BEACON_TOKEN = "948ef3c3e7334165a40501e3badec391";
 const CITIES = [{ "@type": "City", name: "Natal" }, { "@type": "City", name: "Parnamirim" }];
 
 export const waUrl = (text) => `https://wa.me/${PHONE}?text=${encodeURIComponent(text).replace(/[!'()*]/g, (c) => "%" + c.charCodeAt(0).toString(16).toUpperCase())}`;
@@ -192,7 +194,7 @@ ${siblings.map((o) => `          <li><a href="/${o.slug}/">${esc(o.linkText)}</a
       </nav>` : "";
 
   return `${head(p, url, graph)}
-<body class="page">
+<body class="page" data-wa="${p.slug}">
   <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
 
 ${partial("header", wa, p.ctaKey)}
@@ -221,6 +223,42 @@ ${related}
   </main>
 
 ${partial("footer", wa, p.ctaKey)}
+</body>
+</html>
+`;
+}
+
+// Página de passagem /wa/<origem>/: o clique no WhatsApp vira uma visita a esse caminho
+// no Cloudflare Web Analytics (que não tem eventos), e daí segue para o wa.me da página.
+// site.js só desvia para cá no domínio de produção; noindex e fora do sitemap.
+function waRedirect(origem, wa) {
+  const href = esc(wa);
+  return `<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Abrindo o WhatsApp | Tia Miris</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta http-equiv="refresh" content="3;url=${href}">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+</head>
+<body data-wa-origem="${origem}">
+  <p style="font-family:system-ui,sans-serif;text-align:center;margin-top:30vh">Abrindo o WhatsApp… <a href="${href}">Toque aqui se não abrir</a>.</p>
+  <script>
+    (function () {
+      var wa = ${JSON.stringify(wa)}, done = false;
+      function go() { if (!done) { done = true; location.replace(wa); } }
+      setTimeout(go, 1500);
+      if (!/(^|\\.)tiamiris\\.com\\.br$/.test(location.hostname)) return go();
+      var s = document.createElement("script");
+      s.src = "https://static.cloudflareinsights.com/beacon.min.js";
+      s.setAttribute("data-cf-beacon", '{"token":"${CF_BEACON_TOKEN}"}');
+      s.onload = function () { setTimeout(go, 300); };
+      s.onerror = go;
+      document.head.appendChild(s);
+    })();
+  </script>
 </body>
 </html>
 `;
@@ -255,7 +293,11 @@ if (import.meta.url === pathToFileURL(process.argv[1]).href) {
   for (const p of pages) {
     mkdirSync(p.slug, { recursive: true });
     writeFileSync(`${p.slug}/index.html`, renderPage(p, pages));
+    mkdirSync(`wa/${p.slug}`, { recursive: true });
+    writeFileSync(`wa/${p.slug}/index.html`, waRedirect(p.slug, waUrl(p.waText || DEFAULT_WA_TEXT)));
   }
+  mkdirSync("wa/home", { recursive: true });
+  writeFileSync("wa/home/index.html", waRedirect("home", waUrl(DEFAULT_WA_TEXT)));
   const n = syncHome();
   console.log(`páginas: ${pages.map((p) => "/" + p.slug + "/").join(" ")} · home: FAQPage com ${n} perguntas`);
 }

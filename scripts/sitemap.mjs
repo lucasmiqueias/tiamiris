@@ -1,21 +1,22 @@
 // Gera <dir>/sitemap.xml no deploy: home + páginas de src/pages, com lastmod = data
-// do último commit que mexeu na página (ou no conteúdo dela em src/pages).
+// do último commit no arquivo-fonte da rota (index.html na home, src/pages/<slug>.mjs
+// nas internas). O HTML gerado e os partials ficam de fora: mudar o rodapé não
+// muda o lastmod de todas as páginas.
 //   node scripts/sitemap.mjs _site
 import { writeFileSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { SITE, loadPages } from "./build-pages.mjs";
 
 const out = process.argv[2] || ".";
-const lastmod = (...files) => {
-  const dates = files.map((f) => {
-    try { return execFileSync("git", ["log", "-1", "--format=%cs", "--", f], { encoding: "utf8" }).trim(); } catch { return ""; }
-  }).filter(Boolean).sort();
-  return dates.pop() || new Date().toISOString().slice(0, 10);
+const lastmod = (file) => {
+  let date = "";
+  try { date = execFileSync("git", ["log", "-1", "--format=%cs", "--", file], { encoding: "utf8" }).trim(); } catch { /* sem git */ }
+  return date || new Date().toISOString().slice(0, 10);
 };
 
 const urls = [{ loc: `${SITE}/`, lastmod: lastmod("index.html") }];
 for (const p of await loadPages()) {
-  urls.push({ loc: `${SITE}/${p.slug}/`, lastmod: lastmod(`${p.slug}/index.html`, `src/pages/${p.slug}.mjs`) });
+  urls.push({ loc: `${SITE}/${p.slug}/`, lastmod: lastmod(`src/pages/${p.slug}.mjs`) });
 }
 const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
