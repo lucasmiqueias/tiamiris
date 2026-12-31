@@ -37,21 +37,27 @@
   var year = document.querySelector("[data-year]");
   if (year) year.textContent = String(new Date().getFullYear());
 
-  // Clique em CTA: {event: "cta_click", cta: "<posição>", destino, pagina}.
-  // O Cloudflare Web Analytics só conta visitas (não tem eventos personalizados);
-  // o dataLayer fica pronto para uma ferramenta de eventos, se o owner escolher uma.
+  // Clique em CTA: {event: "cta_click", cta: "<posição>", destino, pagina} no dataLayer.
+  // O Cloudflare Web Analytics só conta visitas (não tem eventos personalizados), então
+  // no domínio de produção o clique no WhatsApp passa por /wa/<página de origem>/
+  // (gerada por scripts/build-pages.mjs), que conta a visita e segue para o wa.me.
+  // No painel: Web Analytics > Paths começando com /wa/ = cliques por página.
+  var waOrigem = document.body && document.body.getAttribute("data-wa");
+  var countWa = !!waOrigem && /^[a-z0-9-]+$/.test(waOrigem) && CF_HOSTS.test(location.hostname);
   window.dataLayer = window.dataLayer || [];
   document.addEventListener("click", function (e) {
     var el = e.target;
     var a = el && el.closest ? el.closest("a[data-cta]") : null;
     if (!a) return;
     var href = a.getAttribute("href") || "";
+    var destino = /wa\.me\/|^\/wa\//.test(href) ? "whatsapp" : /instagram\.com/.test(href) ? "instagram" : "interno";
     window.dataLayer.push({
       event: "cta_click",
       cta: a.getAttribute("data-cta"),
-      destino: /wa\.me\//.test(href) ? "whatsapp" : /instagram\.com/.test(href) ? "instagram" : "interno",
+      destino: destino,
       pagina: location.pathname
     });
+    if (destino === "whatsapp" && countWa) a.setAttribute("href", "/wa/" + waOrigem + "/");
   }, true);
 
   if (/^[0-9a-f]{32}$/i.test(CF_BEACON_TOKEN) && CF_HOSTS.test(location.hostname)) {

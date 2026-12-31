@@ -4,6 +4,8 @@
 //   nada de endereço/geo, avaliações, pessoa/credencial, preço ou horário inventado
 // - FAQPage igual ao FAQ visível (pergunta e resposta)
 // - todo arquivo local referenciado existe; links do WhatsApp com data-cta
+// - /wa/<origem>/ (contagem de cliques no WhatsApp) existe, tem noindex e leva (meta refresh e JS)
+//   ao mesmo wa.me da página
 // - páginas geradas atualizadas (npm run pages) e assets/js/ocean.js atualizado (npm run build)
 import { readFileSync, existsSync, statSync, readdirSync } from "node:fs";
 
@@ -66,7 +68,21 @@ for (const { file, url } of pages) {
   for (const m of html.matchAll(/<a [^>]*href="https:\/\/wa\.me\/[^"]*"[^>]*>/g)) {
     if (!/data-cta="[^"]+"/.test(m[0])) fail.push(`${file}: link do WhatsApp sem data-cta`);
   }
+  const origem = (html.match(/<body [^>]*data-wa="([a-z0-9-]+)"/) || [])[1];
+  if (!origem) { fail.push(`${file}: <body> sem data-wa`); continue; }
+  const waFile = `wa/${origem}/index.html`;
+  if (!existsSync(waFile)) { fail.push(`${file}: ${waFile} não existe (rode npm run pages)`); continue; }
+  const waHtml = readFileSync(waFile, "utf8");
+  const target = (waHtml.match(/content="3;url=([^"]+)"/) || [])[1];
+  const jsTarget = (waHtml.match(/var wa = ("[^"]*")/) || [])[1];
+  const links = new Set([...html.matchAll(/href="(https:\/\/wa\.me\/[^"]*)"/g)].map((m) => m[1]));
+  if (links.size !== 1 || !links.has(target)) fail.push(`${file}: links do WhatsApp diferentes do destino de ${waFile}`);
+  if (!jsTarget || JSON.parse(jsTarget) !== target) fail.push(`${waFile}: redirect por JS diferente do meta refresh`);
+  if (!/<meta name="robots" content="noindex[^"]*">/.test(waHtml)) fail.push(`${waFile}: sem noindex`);
 }
+
+const token = (f, re) => (readFileSync(f, "utf8").match(re) || [])[1];
+if (token("assets/js/site.js", /CF_BEACON_TOKEN = "([0-9a-f]{32})"/) !== token("scripts/build-pages.mjs", /CF_BEACON_TOKEN = "([0-9a-f]{32})"/)) fail.push("token do Cloudflare diferente entre site.js e build-pages.mjs");
 
 for (const m of readFileSync("404.html", "utf8").matchAll(/(?:src|href)="(\/[^"#?]*)"/g)) {
   const p = m[1] === "/" ? "index.html" : m[1].slice(1);
@@ -78,6 +94,7 @@ const sources = ["scripts/build-pages.mjs", ...readdirSync("src/partials").map((
 const newest = Math.max(...sources.map((f) => statSync(f).mtimeMs));
 for (const s of slugs) if (existsSync(`${s}/index.html`) && statSync(`${s}/index.html`).mtimeMs + 1000 < newest && !process.env.CI) fail.push(`${s}/index.html desatualizado: rode npm run pages`);
 if (!readFileSync(".github/workflows/deploy.yml", "utf8").includes("src/pages/*.mjs")) fail.push("deploy.yml não copia as páginas de src/pages");
+if (!/ data wa _site\//.test(readFileSync(".github/workflows/deploy.yml", "utf8"))) fail.push("deploy.yml não copia a pasta wa");
 
 if (statSync("src/ocean.js").mtimeMs > statSync("assets/js/ocean.js").mtimeMs + 1000 && !process.env.CI) {
   fail.push("assets/js/ocean.js mais antigo que src/ocean.js: rode npm run build");

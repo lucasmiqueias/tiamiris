@@ -30,7 +30,7 @@ jobs:
         run: |
           mkdir -p _site
           cp -r index.html 404.html CNAME robots.txt llms.txt site.webmanifest \
-                favicon.svg favicon.ico favicon-16x16.png favicon-32x32.png apple-touch-icon.png icon-512.png assets img data _site/
+                favicon.svg favicon.ico favicon-16x16.png favicon-32x32.png apple-touch-icon.png icon-512.png assets img data wa _site/
           # Páginas internas geradas por scripts/build-pages.mjs (uma pasta por slug em src/pages)
           for f in src/pages/*.mjs; do slug=$(basename "$f" .mjs); cp -r "$slug" _site/; done
           node scripts/sitemap.mjs _site
