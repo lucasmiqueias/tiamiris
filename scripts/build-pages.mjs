@@ -107,6 +107,7 @@ function head(p, url, graph) {
 
   <link rel="preload" href="/assets/fonts/nunito-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/css/styles.css">
+  <script src="/assets/js/site.js" defer></script>
 
   ${jsonld(graph)}
 </head>`;
@@ -118,6 +119,8 @@ export async function loadPages() {
   for (const f of files) pages.push((await import(pathToFileURL(`src/pages/${f}`).href + `?t=${Date.now()}`)).default);
   return pages.sort((a, b) => (a.order ?? 99) - (b.order ?? 99));
 }
+
+const serviceArt = { particular: "swimmer", bebes: "whale", adaptacao: "float" };
 
 function renderPage(p, pages) {
   const url = `${SITE}/${p.slug}/`;
@@ -202,7 +205,10 @@ ${partial("header", wa, p.ctaKey)}
           <li aria-current="page">${esc(p.breadcrumb)}</li>
         </ol>
       </nav>
-      <h1>${esc(p.h1)}</h1>
+      <header class="page-title">
+        <h1>${esc(p.h1)}</h1>${serviceArt[p.service] ? `
+        <img src="/assets/img/marine/${serviceArt[p.service]}.svg" alt="" width="220" height="150">` : ""}
+      </header>
       ${p.quick ? `<aside class="quick-answer" aria-label="Resposta rápida">
         <p class="quick-label">Resposta rápida</p>
         <p>${p.quick}</p>
@@ -215,8 +221,6 @@ ${related}
   </main>
 
 ${partial("footer", wa, p.ctaKey)}
-
-  <script src="/assets/js/site.js" defer></script>
 </body>
 </html>
 `;

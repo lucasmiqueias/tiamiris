@@ -48,10 +48,7 @@
     if (ocean.handle) { ocean.handle.stop(); ocean.handle = null; }
   }
 
-  // Abrir direto por âncora (/#aulas, /#faq…): depois que fontes e ScrollTrigger
-  // recalculam a página, garante que a seção do hash está no topo, a menos que
-  // a pessoa já tenha rolado por conta própria.
-  // Botão fixo do WhatsApp: some enquanto os CTAs do hero estão na tela (o CSS só aplica no mobile).
+  // Botão fixo do WhatsApp: some enquanto os CTAs do hero estão na tela.
   function initFabTuck() {
     var fab = document.querySelector(".whatsapp-float");
     var heroActions = document.querySelector(".hero-actions");
@@ -61,6 +58,9 @@
     }).observe(heroActions);
   }
 
+  // Abrir direto por âncora (/#aulas, /#faq…): depois que fontes e ScrollTrigger
+  // recalculam a página, garante que a seção do hash está no topo, a menos que
+  // a pessoa já tenha rolado por conta própria.
   function initHashScroll() {
     if (!location.hash || location.hash.length < 2) return;
     var touched = false;
@@ -187,11 +187,11 @@
   function buildMotion(gsap, ST) {
 
     var swims = {
-      coral: { x: [40, -50], y: [18, -14], rot: [5, -4], d: 6.5, dr: 3.2, delay: 0.2 },
-      sun: { x: [-60, 40], y: [-10, 12], rot: [-4, 5], d: 6.8, dr: 3.4, delay: 0.5 },
+      coral: { x: [6, -14], y: [3, -9], rot: [5, -4], d: 6.5, dr: 3.2, delay: 0.2 },
+      sun: { x: [-10, 9], y: [-5, 5], rot: [-4, 5], d: 6.8, dr: 3.4, delay: 0.5 },
       turquoise: { x: [-40, 60], y: [8, -12], rot: [-3, 3], d: 6.5, dr: 3.3, delay: 0.3 },
-      jelly: { x: [-12, 12], y: [40, -30], scale: [0.92, 1.08], d: 8.5, dr: 3.4, delay: 0.2 },
-      jelly2: { x: [10, -10], y: [30, -24], scale: [0.94, 1.06], d: 8.5, dr: 3.4, delay: 0.9 }
+      pair: { x: [-12, 12], y: [8, -14], d: 6.5, delay: 0.2 },
+      jelly: { x: [7, -7], y: [20, -12], scale: [0.94, 1.06], d: 8.5, dr: 3.4, delay: 0.9 }
     };
     gsap.utils.toArray("[data-swim]").forEach(function (el) {
       var p = swims[el.getAttribute("data-swim")];
@@ -219,8 +219,8 @@
     var turtle = document.querySelector("[data-turtle]");
     // No mobile a tartaruga fica parada no canto (CSS); a travessia é só no desktop.
     if (turtle && window.matchMedia("(min-width: 1024px)").matches) {
-      gsap.fromTo(turtle, { x: -380, y: 42, rotation: -6 }, {
-        x: 220, y: -36, rotation: 4, ease: "sine.inOut",
+      gsap.fromTo(turtle, { x: -70, y: 18, rotation: -6 }, {
+        x: 32, y: -12, rotation: 4, ease: "sine.inOut",
         scrollTrigger: { trigger: "#onde-atendemos", start: "top bottom", end: "bottom top", scrub: 1.5 }
       });
     }
@@ -246,15 +246,14 @@
       var fromLeft = el.getAttribute("data-reveal") === "left";
       var tw = gsap.from(el, {
         x: fromLeft ? -24 : 0, y: fromLeft ? 0 : 28, opacity: 0, duration: 0.75, ease: "power3.out",
-        scrollTrigger: { trigger: el, start: "top 82%", once: true }
+        scrollTrigger: { trigger: el, start: "top 95%", once: true }
       });
       reveals.push({ el: el, tw: tw });
     });
     gsap.utils.toArray("[data-reveal-group]").forEach(function (group) {
       var kind = group.getAttribute("data-reveal-group");
-      var vars = { opacity: 0, duration: 0.7, ease: "power2.out", stagger: 0.12, scrollTrigger: { trigger: group, start: "top 80%", once: true } };
-      if (kind === "scale") { vars.scale = 0.96; vars.y = 16; }
-      else if (kind === "faq") { vars.y = 20; vars.stagger = 0.04; vars.duration = 0.5; }
+      var vars = { opacity: 0, duration: 0.7, ease: "power2.out", stagger: 0.12, scrollTrigger: { trigger: group, start: "top 95%", once: true } };
+      if (kind === "faq") { vars.y = 20; vars.stagger = 0.04; vars.duration = 0.5; }
       else if (kind === "steps") { vars.y = 40; vars.stagger = 0.22; }
       else { vars.y = 36; }
       reveals.push({ el: group, tw: gsap.from(group.children, vars) });
@@ -275,7 +274,7 @@
     if (tracks.length) {
       gsap.from(tracks, {
         scaleX: 0, duration: 0.6, ease: "power2.inOut", stagger: 0.3, delay: 0.35,
-        scrollTrigger: { trigger: tracks[0], start: "top 80%", once: true }
+        scrollTrigger: { trigger: tracks[0], start: "top 95%", once: true }
       });
     }
 

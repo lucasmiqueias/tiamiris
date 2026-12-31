@@ -1,15 +1,26 @@
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="/">
-        <img src="/assets/img/logo-horizontal-dark.svg" alt="Tia Miris — natação infantil, página inicial" width="155" height="48">
+        <img src="/assets/img/logo-horizontal-light.svg" alt="Tia Miris — natação infantil, página inicial" width="174" height="54">
       </a>
-      <a data-cta="{{P}}-header" class="btn btn-sun header-cta ext" href="{{WA}}" target="_blank" rel="noopener noreferrer">Agendar<span class="cta-extra"> aula</span><span class="sr-only"> pelo WhatsApp (abre em nova aba)</span></a>
-      <nav class="site-nav" aria-label="Seções">
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" hidden>
+        <span class="sr-only">Menu de navegação</span>
+        <svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
+          <path d="M3 6h20M3 13h20M3 20h20"/>
+          <path d="m5 5 16 16M21 5 5 21"/>
+        </svg>
+      </button>
+      <nav class="site-nav" id="site-nav" aria-label="Seções">
+        <a href="/#quem-somos">A Tia Miris</a>
         <a href="/#aulas">Aulas</a>
-        <a href="/#onde-atendemos">Onde<span class="nav-long"> atendemos</span></a>
-        <a class="nav-mobile" href="/#como-funciona">Como</a>
+        <a href="/#como-funciona">Como funciona</a>
+        <a href="/#onde-atendemos">Onde atendemos</a>
         <a href="/#faq">Dúvidas</a>
         <a href="/#contato">Contato</a>
       </nav>
+      <a data-cta="{{P}}-header" class="btn btn-blue header-cta" href="{{WA}}" target="_blank" rel="noopener noreferrer">
+        <svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#whatsapp"/></svg>
+        <span>Agendar aula<span class="sr-only"> pelo WhatsApp (abre em nova aba)</span></span>
+      </a>
     </div>
   </header>
