@@ -4,7 +4,8 @@
 //   nada de endereço/geo, avaliações, pessoa/credencial, preço ou horário inventado
 // - FAQPage igual ao FAQ visível (pergunta e resposta)
 // - todo arquivo local referenciado existe; links do WhatsApp com data-cta
-// - /wa/<origem>/ (contagem de cliques no WhatsApp) existe e leva ao mesmo wa.me da página
+// - /wa/<origem>/ (contagem de cliques no WhatsApp) existe, tem noindex e leva (meta refresh e JS)
+//   ao mesmo wa.me da página
 // - páginas geradas atualizadas (npm run pages) e assets/js/ocean.js atualizado (npm run build)
 import { readFileSync, existsSync, statSync, readdirSync } from "node:fs";
 
@@ -71,9 +72,13 @@ for (const { file, url } of pages) {
   if (!origem) { fail.push(`${file}: <body> sem data-wa`); continue; }
   const waFile = `wa/${origem}/index.html`;
   if (!existsSync(waFile)) { fail.push(`${file}: ${waFile} não existe (rode npm run pages)`); continue; }
-  const target = (readFileSync(waFile, "utf8").match(/content="3;url=([^"]+)"/) || [])[1];
+  const waHtml = readFileSync(waFile, "utf8");
+  const target = (waHtml.match(/content="3;url=([^"]+)"/) || [])[1];
+  const jsTarget = (waHtml.match(/var wa = ("[^"]*")/) || [])[1];
   const links = new Set([...html.matchAll(/href="(https:\/\/wa\.me\/[^"]*)"/g)].map((m) => m[1]));
   if (links.size !== 1 || !links.has(target)) fail.push(`${file}: links do WhatsApp diferentes do destino de ${waFile}`);
+  if (!jsTarget || JSON.parse(jsTarget) !== target) fail.push(`${waFile}: redirect por JS diferente do meta refresh`);
+  if (!/<meta name="robots" content="noindex[^"]*">/.test(waHtml)) fail.push(`${waFile}: sem noindex`);
 }
 
 const token = (f, re) => (readFileSync(f, "utf8").match(re) || [])[1];
